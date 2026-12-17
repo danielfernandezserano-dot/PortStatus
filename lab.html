@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PortStatus Lab · Prueba builds y puntúalas</title>
+  <meta name="description" content="PortStatus Lab: prueba builds de GTA VI para PC, reporta cómo corren y ayuda a puntuarlas.">
+  <meta name="theme-color" content="#06060b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='900' font-size='28' text-anchor='middle' fill='%2305050a'%3EPS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">🧪 PortStatus Lab</span>
+        <h1>Prueba builds.<br>Puntúalas juntos.</h1>
+        <p>El Lab es donde la comunidad ejecuta cada build de GTA VI para PC y reporta hasta dónde llega. Con esos reportes se calcula la puntuación de la carrera, el estimador de FPS y el veredicto de los mods.</p>
+        <div class="overall-meta" style="margin-top:22px">
+          <div class="om"><b id="lab-builds">–</b><span>Builds en el Lab</span></div>
+          <div class="om"><b id="lab-testers">–</b><span>Testers</span></div>
+          <div class="om"><b id="lab-mine">0</b><span>Mis reportes</span></div>
+          <div class="om"><b id="lab-avg">–</b><span>FPS medio reportado</span></div>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#report">Reportar una prueba ↓</a>
+          <a class="btn" href="#nominate">Nominar una build</a>
+          <a class="btn btn-ghost" href="fps.html">Estimador de FPS ⚡</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="builds">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="kicker">Builds</div>
+            <h2>Lo que se está probando</h2>
+            <p>Puntuación comprobada por la comunidad. Pulsa una build para ver su detalle o usa el botón para reportar tu prueba.</p>
+          </div>
+          <div class="search" style="min-width:220px"><input class="input" id="lab-search" type="search" placeholder="Buscar build…" aria-label="Buscar build"></div>
+        </div>
+        <div class="grid grid-2" id="lab-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="report">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="kicker">Reportar</div>
+            <h2>Reporta una prueba</h2>
+            <p>Cuéntanos cómo corre la build en tu PC: hasta dónde llega, cuántos FPS da y cómo se ve.</p>
+          </div>
+        </div>
+
+        <div class="note blue reveal" style="margin-bottom:16px">
+          <b>Modo demo sin servidor:</b> PortStatus es una web estática gratis en GitHub Pages. Tu reporte se guarda solo en este navegador y se usa para calcular tus estadísticas locales. No se envía a ningún servidor.
+        </div>
+
+        <div class="card reveal">
+          <form id="report-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="rf-build">Build probada</label>
+                <select class="input" id="rf-build" required></select>
+              </div>
+              <div class="field">
+                <label for="rf-reached">Hasta dónde llegó</label>
+                <select class="input" id="rf-reached">
+                  <option value="0">No arranca</option>
+                  <option value="1">Exe corre (ventana negra o vacía)</option>
+                  <option value="2">Primer frame (logos, carga)</option>
+                  <option value="3">Menú principal</option>
+                  <option value="4">En el mundo (se dibuja)</option>
+                  <option value="5" selected>Jugable (controlé un personaje)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rf-gpu">Tarjeta gráfica</label>
+                <select class="input" id="rf-gpu" required></select>
+              </div>
+              <div class="field">
+                <label for="rf-cpu">Procesador</label>
+                <select class="input" id="rf-cpu"><option value="">No estoy seguro</option></select>
+              </div>
+              <div class="field">
+                <label for="rf-ram">RAM</label>
+                <select class="input" id="rf-ram">
+                  <option value="8">8 GB</option><option value="12">12 GB</option><option value="16" selected>16 GB</option>
+                  <option value="24">24 GB</option><option value="32">32 GB</option><option value="48">48 GB</option>
+                  <option value="64">64 GB</option><option value="128">128 GB</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rf-os">Sistema</label>
+                <select class="input" id="rf-os"><option value="Windows" selected>Windows</option><option value="Linux">Linux</option></select>
+              </div>
+              <div class="field">
+                <label for="rf-rt">Ray tracing</label>
+                <select class="input" id="rf-rt"><option value="off" selected>Apagado</option><option value="on">Encendido</option></select>
+              </div>
+              <div class="field">
+                <label for="rf-upscaler">Upscaler</label>
+                <select class="input" id="rf-upscaler">
+                  <option>DLSS · Calidad</option><option>FSR · Calidad</option><option>XeSS · Ultra Calidad</option><option>El del juego · 67%</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rf-fps">FPS medio <span class="hint">(si llegó al mundo)</span></label>
+                <input class="input" id="rf-fps" type="number" min="1" max="240" step="0.1" placeholder="p. ej. 18.5">
+              </div>
+              <div class="field">
+                <label for="rf-fidelity">Fidelidad gráfica</label>
+                <select class="input" id="rf-fidelity">
+                  <option value="0">Negro o roto</option>
+                  <option value="1">Formas dibujadas, sin iluminar</option>
+                  <option value="2">Iluminado, faltan efectos</option>
+                  <option value="3" selected>Cerca de la consola, fallos menores</option>
+                  <option value="4">Igual que la consola</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rf-vram">VRAM usada <span class="hint">(GB, opcional)</span></label>
+                <input class="input" id="rf-vram" type="number" min="0" max="64" step="0.1" placeholder="p. ej. 12.5">
+              </div>
+              <div class="field">
+                <label for="rf-ramused">RAM usada por el juego <span class="hint">(GB, opcional)</span></label>
+                <input class="input" id="rf-ramused" type="number" min="0" max="128" step="0.1" placeholder="p. ej. 20">
+              </div>
+              <div class="field full">
+                <label for="rf-notes">Notas <span class="hint">(opcional)</span></label>
+                <textarea class="input" id="rf-notes" rows="3" placeholder="Estabilidad, crashes, ajustes que usaste…"></textarea>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap">
+              <button class="btn btn-primary" type="submit">Enviar reporte</button>
+              <span class="form-note">Estándar del Lab: 1440p reescalado a 4K, upscaler en Calidad, sin generación de frames.</span>
+            </div>
+            <div class="form-ok" id="rf-ok" style="margin-top:14px"></div>
+          </form>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:22px;align-items:start">
+          <div class="reveal">
+            <div class="kicker">Tus reportes</div>
+            <h3 style="margin:0 0 14px;font-size:22px;letter-spacing:-.02em">Mis reportes</h3>
+            <div class="row-list" id="my-reports"></div>
+          </div>
+          <div class="reveal">
+            <div class="card">
+              <h4 style="margin:0 0 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8b93ad">Estándar de prueba</h4>
+              <ul class="steps">
+                <li><span><b>1440p → 4K.</b> Renderiza a 2560×1440 y salida a 3840×2160.</span></li>
+                <li><span><b>Upscaler en Calidad.</b> DLSS o FSR en Quality, XeSS en Ultra Quality o el del juego al 67%.</span></li>
+                <li><span><b>Sin generación de frames.</b> Nada de DLSS FG, FSR FG, AFMF ni Lossless Scaling.</span></li>
+                <li><span><b>Sin RSR ni NIS.</b> El reescalado del driver no cuenta.</span></li>
+                <li><span><b>Juega así toda la prueba.</b> Los FPS a salida 4K son lo que mide el Lab.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nominate">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <div class="kicker">Nominar</div>
+            <h2>Nomina una build</h2>
+            <p>¿Conoces un proyecto que debería estar en el Lab? Solo repositorios de GitHub. Nunca publiques enlaces de descarga ni archivos del juego.</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <form id="nominate-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="nf-repo">Repositorio de GitHub</label>
+                <input class="input" id="nf-repo" type="url" placeholder="https://github.com/usuario/repo" required>
+              </div>
+              <div class="field">
+                <label for="nf-name">Nombre de la build <span class="hint">(opcional)</span></label>
+                <input class="input" id="nf-name" type="text" maxlength="60" placeholder="p. ej. MiPort">
+              </div>
+              <div class="field full">
+                <label for="nf-why">¿Por qué debería probarse?</label>
+                <textarea class="input" id="nf-why" rows="2" placeholder="Qué aporta, en qué se basa, si ya arranca…"></textarea>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap">
+              <button class="btn btn-primary" type="submit">Nominar</button>
+              <span class="form-note">Se guarda en tu navegador (modo demo).</span>
+            </div>
+            <div class="form-ok" id="nf-ok" style="margin-top:14px"></div>
+          </form>
+        </div>
+        <div class="row-list reveal" id="my-nominations" style="margin-top:16px"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/lab.js"></script>
+</body>
+</html>

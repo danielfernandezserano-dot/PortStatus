@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mods para las builds de GTA VI en PC · PortStatus</title>
+  <meta name="description" content="Catálogo de mods de PortStatus: launchers, menús, multijugador, hooks y arreglos para las builds de GTA VI en PC.">
+  <meta name="theme-color" content="#06060b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='900' font-size='28' text-anchor='middle' fill='%2305050a'%3EPS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">🧩 Catálogo de mods</span>
+        <h1>Mods para las builds de GTA VI en PC</h1>
+        <p>Launchers, menús, multijugador, hooks y arreglos, nominados y probados por los testers del Lab. Solo código fuente en GitHub: PortStatus enlaza repositorios, nunca archivos del juego.</p>
+        <div class="overall-meta" style="margin-top:22px">
+          <div class="om"><b id="mods-count">–</b><span>Mods</span></div>
+          <div class="om"><b id="mods-testers">–</b><span>Testers</span></div>
+          <div class="om"><b id="mods-updated">–</b><span>Actualizado</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:34px">
+      <div class="wrap">
+        <div id="pick-slot" class="reveal" style="margin-bottom:20px"></div>
+
+        <div class="controls reveal">
+          <div class="search"><input class="input" id="mod-search" type="search" placeholder="Buscar mods…" aria-label="Buscar mods"></div>
+          <select class="input" id="mod-sort" style="width:auto" aria-label="Ordenar mods">
+            <option value="trending">Tendencia</option>
+            <option value="likes">Me gusta</option>
+            <option value="stars">Estrellas</option>
+            <option value="updated">Actualizado hace poco</option>
+            <option value="new">Más nuevos</option>
+          </select>
+        </div>
+        <div class="controls reveal" data-cats id="mod-cats" style="margin-bottom:24px"></div>
+
+        <div class="grid grid-3" id="mods-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/mods.js"></script>
+</body>
+</html>

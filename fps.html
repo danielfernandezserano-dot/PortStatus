@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimador de FPS · PortStatus</title>
+  <meta name="description" content="Calcula cuántos FPS dará GTA VI en tu PC con el estimador de PortStatus, a partir de pruebas reales de la comunidad.">
+  <meta name="theme-color" content="#06060b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='900' font-size='28' text-anchor='middle' fill='%2305050a'%3EPS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">⚡ Estimador de FPS</span>
+        <h1>¿Cómo correrá en tu PC?</h1>
+        <p>A partir de <b id="sample-count">–</b> pruebas reales de testers con PCs como el tuyo · 4K reescalado desde 1440p · <span id="sample-updated">–</span></p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:34px">
+      <div class="wrap">
+        <div class="grid" style="grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start" id="fps-layout">
+          <div class="card reveal">
+            <div class="kicker" style="margin-bottom:14px">Tu PC</div>
+            <div class="form-grid" style="grid-template-columns:1fr">
+              <div class="field">
+                <label for="fps-gpu">Gráfica</label>
+                <select class="input" id="fps-gpu"></select>
+              </div>
+              <div class="field">
+                <label for="fps-cpu">Procesador</label>
+                <select class="input" id="fps-cpu"></select>
+              </div>
+              <div class="field">
+                <label for="fps-ram">RAM</label>
+                <select class="input" id="fps-ram">
+                  <option value="">No estoy seguro</option>
+                  <option value="8">8 GB</option><option value="12">12 GB</option>
+                  <option value="16">16 GB</option><option value="24">24 GB</option>
+                  <option value="32" selected>32 GB</option><option value="48">48 GB</option>
+                  <option value="64">64 GB</option><option value="96">96 GB</option>
+                  <option value="128">128 GB</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fps-os">Sistema</label>
+                <select class="input" id="fps-os">
+                  <option value="Windows" selected>Windows</option>
+                  <option value="Linux">Linux</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fps-build">Build</label>
+                <select class="input" id="fps-build"></select>
+              </div>
+            </div>
+            <p class="form-note" style="margin:14px 0 0">Tus datos no salen de esta página: todo el cálculo ocurre en tu navegador.</p>
+          </div>
+
+          <div class="result-card reveal" id="fps-result">
+            <div class="result-num"><b id="fps-num">–</b><span>FPS de media</span></div>
+            <div class="result-sub" id="fps-sub">Elige tu gráfica para ver la estimación.</div>
+            <div class="gauge" aria-hidden="true" id="fps-gauge"><div class="range" id="fps-range" style="display:none"></div><div class="mid" id="fps-mid" style="display:none"></div></div>
+            <div class="gauge-scale"><span>0</span><span>15</span><span>30</span><span>45</span><span>60+</span></div>
+            <div class="overall-meta" style="margin-top:20px" id="fps-meta"></div>
+            <div id="fps-extra" style="margin-top:16px"></div>
+          </div>
+        </div>
+
+        <div class="card reveal" style="margin-top:20px" id="fps-backtest"></div>
+
+        <div class="sec-head reveal" style="margin-top:56px">
+          <div>
+            <div class="kicker">Método</div>
+            <h2>Cómo se calcula la estimación</h2>
+          </div>
+        </div>
+        <div class="card reveal">
+          <ol class="steps">
+            <li><span><b>Solo reportes reales.</b> El último reporte de cada tester en cada build durante los últimos 30 días, con el estándar del Lab: 1440p reescalado a salida 4K, sin generación de frames, ray tracing encendido.</span></li>
+            <li><span><b>PCs como la tuya.</b> Cada reporte pesa según cuánto se parece su PC al tuyo: misma marca de gráfica, velocidad y VRAM parecidas, luego procesador, RAM y sistema. Tu gráfica exacta en un PC parecido cuenta más.</span></li>
+            <li><span><b>Ajuste a tus piezas.</b> El FPS de un tester con una gráfica un 10% más rápida se corrige con lo que de media mueven las gráficas y los procesadores en todos los reportes.</span></li>
+            <li><span><b>La estimación</b> es la mediana ponderada de esos números; el rango probable cubre el 80% central (percentiles 10 y 90).</span></li>
+            <li><span><b>La precisión se mide, no se promete.</b> Cada tester real con un PC parecido se oculta por turnos, se adivina su FPS con los demás y se compara con lo que de verdad consiguió.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/fps.js"></script>
+</body>
+</html>
