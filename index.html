@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">PortStatus: Does GTA VI run on PC yet?</title>
+  <meta name="description" content="Live tracker of every community effort to recompile, emulate or port the leaked Xbox Series build of GTA VI to PC, scored from groundwork to a game you can play to the end.">
+  <link rel="canonical" href="https://portwatch-vi.xyz/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:site_name" content="PortStatus">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portwatch-vi.xyz/">
+  <meta property="og:title" content="Does GTA VI run on PC yet?">
+  <meta property="og:description" content="Every serious recompilation and emulation effort, scored on one ladder. Updated every 3 hours.">
+  <meta property="og:image" content="https://portwatch-vi.xyz/assets/img/social-miami.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Does GTA VI run on PC yet? PortStatus, a live tracker of every PC port effort">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "WebSite", "name": "PortStatus", "alternateName": "Does GTA VI run on PC yet?",
+     "url": "https://portwatch-vi.xyz/",
+     "description": "Live tracker of every community effort to recompile, emulate or port the leaked Xbox Series build of GTA VI to PC."}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts loads without holding up the page: mainland China blocks it, and as a plain stylesheet it kept
+       the page blank there until the request timed out. Until Inter arrives (or if it never does) the system font shows. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="assets/img/hero-miami.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/stats.css">
+  <link rel="stylesheet" href="assets/css/portstatus.css">
+  <script src="assets/js/theme.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#race" data-i18n="skip">Skip to the leaderboard</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="PortStatus home" data-i18n-attr="aria-label:nav.home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C4B72"/><stop offset=".55" stop-color="#DB939D"/><stop offset="1" stop-color="#978EBB"/></linearGradient></defs>
+          <circle cx="16" cy="16" r="12" fill="none" stroke="#eceef3" stroke-width="5"/>
+          <circle cx="16" cy="16" r="12" fill="none" stroke="url(#bm)" stroke-width="5" stroke-linecap="round" stroke-dasharray="52 76" transform="rotate(-90 16 16)"/>
+        </svg>
+        <span>Port<b>Status</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+        <a href="#race" data-i18n="nav.race">Race</a>
+        <a href="#method" data-i18n="nav.scoring">Scoring</a>
+        <!-- The Lab is a page of its own, so its tab wears the Lab's colours. -->
+        <!-- The fps estimator (fps/) is a page of its own too: outlined in the Lab's teal, quieter than the Lab tab. -->
+        <a class="nav-fps" href="fps/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="m12 13 3.5-4"/><circle cx="12" cy="13" r="1.3"/></svg><span data-i18n="nav.fps">FPS estimator</span></a>
+        <a class="nav-lab" href="lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.1L5 18.2A1.9 1.9 0 0 0 6.6 21h10.8a1.9 1.9 0 0 0 1.6-2.8L13.5 9.1V3"/><path d="M7.6 14.5h8.8"/><circle cx="10.4" cy="17.4" r=".9"/><circle cx="13.8" cy="16.6" r=".6"/></svg><span data-i18n="nav.lab">Lab</span></a>
+      </nav>
+      <span class="nav-updated" id="nav-updated" data-i18n="common.loading">Loading…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hero-illustration" viewBox="0 0 1600 760" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2A1626"/>
+              <stop offset=".32" stop-color="#482B43"/>
+              <stop offset=".58" stop-color="#8C4B72"/>
+              <stop offset=".74" stop-color="#DB939D"/>
+              <stop offset=".86" stop-color="#F7CABB"/>
+            </linearGradient>
+            <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F7CABB"/>
+              <stop offset=".55" stop-color="#DB939D"/>
+              <stop offset="1" stop-color="#8C4B72"/>
+            </linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#DB939D"/>
+              <stop offset=".25" stop-color="#8C4B72"/>
+              <stop offset="1" stop-color="#2A1626"/>
+            </linearGradient>
+            <mask id="sunStripes">
+              <rect x="0" y="0" width="1600" height="760" fill="#fff"/>
+              <rect x="900" y="452" width="500" height="6" fill="#000"/>
+              <rect x="900" y="474" width="500" height="8" fill="#000"/>
+              <rect x="900" y="498" width="500" height="10" fill="#000"/>
+              <rect x="900" y="524" width="500" height="12" fill="#000"/>
+            </mask>
+            <symbol id="palm" viewBox="-200 -40 400 520" overflow="visible">
+              <path d="M-7 0 C 2 140 22 300 48 470 L 70 470 C 42 300 20 140 7 0 Z"/>
+              <g>
+                <path d="M0 0 C 45 -34 110 -38 175 6 C 112 -14 50 -12 0 0 Z"/>
+                <path d="M0 0 C 40 -55 100 -85 160 -70 C 100 -60 45 -35 0 0 Z"/>
+                <path d="M0 0 C 20 -60 55 -105 100 -120 C 65 -90 30 -50 0 0 Z"/>
+                <path d="M0 0 C -45 -34 -110 -38 -175 6 C -112 -14 -50 -12 0 0 Z"/>
+                <path d="M0 0 C -40 -55 -100 -85 -160 -70 C -100 -60 -45 -35 0 0 Z"/>
+                <path d="M0 0 C -20 -60 -55 -105 -100 -120 C -65 -90 -30 -50 0 0 Z"/>
+                <path d="M0 0 C 50 -5 115 20 160 80 C 110 35 55 15 0 0 Z"/>
+                <path d="M0 0 C -50 -5 -115 20 -160 80 C -110 35 -55 15 0 0 Z"/>
+              </g>
+            </symbol>
+          </defs>
+          <rect width="1600" height="560" fill="url(#sky)"/>
+          <g fill="#fff" opacity=".7">
+            <circle cx="180" cy="80" r="1.6"/><circle cx="420" cy="140" r="1.2"/><circle cx="640" cy="60" r="1.4"/>
+            <circle cx="860" cy="120" r="1"/><circle cx="1040" cy="50" r="1.5"/><circle cx="1330" cy="110" r="1.2"/>
+            <circle cx="1500" cy="40" r="1.4"/><circle cx="300" cy="210" r="1"/><circle cx="760" cy="200" r="1.1"/>
+          </g>
+          <circle cx="1150" cy="440" r="178" fill="url(#sun)" mask="url(#sunStripes)"/>
+          <g fill="#482B43" opacity=".55">
+            <path d="M0 560 V 500 h40 v-30 h28 v40 h22 v-70 h34 v70 h18 v-44 h40 v44 h30 v-90 h26 v-18 h20 v108 h36 v-56 h44 v56 h22 v-34 h38 v34 h60 v-120 h14 v-14 h24 v134 h40 v-62 h30 v62 h70 v-40 h36 v40 h44 v-86 h28 v86 h56 v-30 h40 v30 h90 V 560 Z"/>
+          </g>
+          <rect y="556" width="1600" height="204" fill="url(#sea)"/>
+          <g fill="#F7CABB" opacity=".75">
+            <rect x="1010" y="574" width="280" height="4" rx="2"/>
+            <rect x="1040" y="592" width="220" height="4" rx="2"/>
+            <rect x="1070" y="612" width="160" height="3" rx="1.5"/>
+            <rect x="1095" y="632" width="110" height="3" rx="1.5"/>
+            <rect x="1120" y="652" width="60" height="2" rx="1"/>
+          </g>
+          <g fill="#2A1626">
+            <use href="#palm" x="-60" y="250" width="420" height="560" transform="rotate(-6 150 520)"/>
+            <use href="#palm" x="120" y="330" width="300" height="420"/>
+            <use href="#palm" x="1390" y="270" width="380" height="520" transform="rotate(7 1580 540)"/>
+          </g>
+          <rect y="728" width="1600" height="32" fill="#2A1626"/>
+        </svg>
+        <div class="hero-photo" id="hero-photo"></div>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="hero-tags">
+            <!-- <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.live">Live tracker</span></p> -->
+            <p class="watching" id="watching" title="Active in the last 5 minutes" data-i18n-attr="title:hero.watchingTitle" hidden></p>
+          </div>
+          <h1 data-i18n="hero.title">Does GTA VI run on&nbsp;PC&nbsp;yet?</h1>
+          <p class="answer" id="answer" data-i18n="answer.notYet">Not yet.</p>
+          <p class="lede" data-i18n="hero.lede">Every serious attempt to recompile, emulate or port the leaked Xbox Series build to PC, scored on one scale from groundwork to a game you can play to the end.</p>
+        </div>
+
+        <div class="hero-side">
+          <aside class="countdown" id="countdown" aria-live="polite">
+            <p class="cd-label"><span class="cd-pulse" aria-hidden="true"></span><span id="cd-title" data-i18n="cd.drop">Executable drop</span></p>
+            <div class="cd-digits" id="cd-digits">
+              <div><span id="cd-d">--</span><small data-i18n="cd.days">days</small></div>
+              <i>:</i>
+              <div><span id="cd-h">--</span><small data-i18n="cd.hours">hours</small></div>
+              <i>:</i>
+              <div><span id="cd-m">--</span><small data-i18n="cd.min">min</small></div>
+              <i>:</i>
+              <div><span id="cd-s">--</span><small data-i18n="cd.sec">sec</small></div>
+            </div>
+            <p class="cd-status" id="cd-status"></p>
+            <p class="cd-foot" id="cd-foot"></p>
+          </aside>
+
+          <!-- The owner's pinned message, from data/pinned.json (edited in the private dashboard). Hidden when empty. -->
+          <aside class="pinned" id="pinned" aria-labelledby="pin-label" hidden>
+            <p class="pin-label" id="pin-label">
+              <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 9V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v5a3 3 0 0 1-3 3v2h5.97v7l1 1 1-1v-7H19v-2a3 3 0 0 1-3-3z"/></svg>
+              <span data-i18n="pin.label">Pinned</span>
+            </p>
+            <div class="pin-msg">
+              <span class="pin-avatar"><b aria-hidden="true">4</b></span>
+              <div class="pin-bubble">
+                <p class="pin-head"><b class="pin-name">4lwayz</b><span class="pin-badge" data-i18n="pin.badge">Creator</span><time class="pin-time"></time></p>
+                <p class="pin-text"></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <p class="art-credit" id="art-credit"></p>
+    </section>
+
+    <section class="wrap overall-wrap" aria-labelledby="ov-title">
+      <div class="card overall" id="overall">
+        <div class="overall-head">
+          <div class="ov-main">
+            <p class="kicker" id="ov-title" data-i18n="ov.title">Overall progress | community-tested in PortStatus Lab</p>
+            <div class="big-score"><span id="ov-score">0</span><span class="pct">%</span></div>
+            <p class="ov-leader" id="ov-leader">&nbsp;</p>
+          </div>
+          <div class="ov-stats">
+            <div class="ov-stat"><b id="ov-stage">-</b><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span data-i18n="ov.furthest">Furthest milestone</span></small></div>
+            <div class="ov-stat"><b id="ov-testers">-</b><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.6c1.6.7 2.7 2.4 3 4.9"/></svg><span data-i18n="ov.testers">Testers</span></small></div>
+            <div class="ov-stat"><b id="ov-builds">-</b><small><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span data-i18n="ov.builds">Builds ranked</span></small></div>
+          </div>
+        </div>
+        <!-- PortStatus Lab's community-tested scores (data/community.json), drawn by renderOverall in app.js. -->
+        <div class="mega" id="mega">
+          <div class="mega-markers" id="mega-markers"></div>
+          <div class="mega-track"><div class="mega-fill" id="mega-fill"></div><div class="mega-ticks" id="mega-ticks"></div></div>
+          <div class="mega-labels" id="mega-labels"></div>
+        </div>
+        <p class="lab-foot" id="ov-foot"></p>
+      </div>
+      <!-- Teams tracked on their own goals (teamBars in data/tracker.json), outside the race and the headline. Each card starts collapsed. -->
+      <div class="team-bars" id="team-bars" hidden></div>
+    </section>
+
+    <section class="wrap section" id="race" aria-labelledby="race-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="race.kicker">Leaderboard</p>
+          <h2 id="race-title" data-i18n="race.title">The race</h2>
+          <p class="sub" data-i18n="race.sub">The builds being tested in PortStatus Lab, ranked by their community-tested score. Testers run each one at 1440p upscaled to 4K with no frame generation and report how far it gets, how fast it runs, how it looks and how much memory it needs.</p>
+          <a class="fps-link" href="fps/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="m12 13 3.5-4"/><circle cx="12" cy="13" r="1.3"/></svg><span data-i18n="race.fpsLink">How will they run on your PC? Estimate your fps</span><span aria-hidden="true">→</span></a>
+        </div>
+        <div class="controls">
+          <!-- Ray tracing: each build in its better mode, or only RT on / RT off (renderRace in app.js). -->
+          <div class="chips" id="rt-chips" role="group" aria-label="Ray tracing" data-i18n-attr="aria-label:race.rtLabel">
+            <button class="chip is-on" type="button" data-rt="" aria-pressed="true" data-i18n="race.rtBest" data-i18n-attr="title:race.rtBestTitle" title="Each build in whichever mode scores better">Best mode</button>
+            <button class="chip" type="button" data-rt="on" aria-pressed="false" data-i18n="race.rtOn">RT on</button>
+            <button class="chip" type="button" data-rt="off" aria-pressed="false" data-i18n="race.rtOff">RT off</button>
+          </div>
+          <!-- "Runs on": builds whose testers show they run on this card brand and/or system (labRunsOn in lab-engine.js).
+               One brand and one system at most; a second click clears one. Remembered on this browser (bindControls in app.js). -->
+          <div class="chips runs-on" id="runs-on" role="group" aria-label="Runs on" data-i18n-attr="aria-label:race.runsOn">
+            <span class="runs-on-label" data-i18n="race.runsOn">Runs on</span>
+            <button class="chip" type="button" data-gpu="AMD" aria-pressed="false">AMD</button>
+            <button class="chip" type="button" data-gpu="NVIDIA" aria-pressed="false">NVIDIA</button>
+            <span class="runs-on-sep" aria-hidden="true"></span>
+            <button class="chip" type="button" data-os="Windows" aria-pressed="false">Windows</button>
+            <button class="chip" type="button" data-os="Linux" aria-pressed="false">Linux</button>
+          </div>
+          <label class="sort"><span data-i18n="race.sort">Sort</span>
+            <select id="sort">
+              <option value="score" data-i18n="race.sortScore">Progress</option>
+              <option value="testers" data-i18n="race.sortTesters">Testers</option>
+              <option value="fps" data-i18n="race.sortFps">Frame rate</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <ol class="race" id="race-list"></ol>
+    </section>
+
+    <section class="wrap section changes-section" id="changes" aria-labelledby="changes-title">
+      <div class="changes-card card">
+        <h2 class="mini-title" id="changes-title" data-i18n="changes.title">What changed</h2>
+        <ol class="changes" id="changes-list"></ol>
+      </div>
+    </section>
+
+    <section class="wrap section" id="method" aria-labelledby="method-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker" data-i18n="method.kicker">Methodology</p>
+          <h2 id="method-title" data-i18n="method.title">How the progress bar works</h2>
+          <p class="sub" data-i18n="method.sub">Every build is scored by the players who run it, in PortStatus Lab. Getting in is a ladder to 30%: each step needs the one before it, up to Playable. Playing well fills the other 70%: frame rate, how close it looks to the Xbox Series X and how much memory it needs. 100% means console looks at 30 fps on a mid-range PC.</p>
+        </div>
+      </div>
+      <div class="method">
+        <ol class="ladder-explain" id="ladder-explain"></ol>
+        <div class="card gw-explain">
+          <h3 data-i18n="method.gwTitle">The rules</h3>
+          <ul id="gw-explain"></ul>
+          <p class="fine" data-i18n="method.fine1">A step counts once at least three testers reach it; from In the world up, they need a screenshot or log too. The tracks only count once a build is Playable: you can't judge how well a game plays before you can play it.</p>
+          <p class="fine" data-i18n="method.fine2">Think a build is mis-scored? Test it yourself in the Lab: every report counts.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand brand-sm" href="#top"><span>Port<b>Status</b></span></a>
+        <p data-i18n="footer.disclaimer">Fan-made tracker. Not affiliated with or endorsed by Rockstar Games, Take-Two or Microsoft. Grand Theft Auto and related marks belong to their owners. No leaked game files, keys or executables are hosted or linked here.</p>
+      </div>
+      <div class="footer-meta">
+        <p><span data-i18n="footer.data">Data:</span> <a href="data/tracker.json">tracker.json</a><span data-i18n="footer.dataTail">, refreshed every 3 hours by the scout.</span></p>
+        <p id="scout-status">&nbsp;</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

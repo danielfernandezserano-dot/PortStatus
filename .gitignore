@@ -1,0 +1,23 @@
+node_modules/
+_site/
+.claude/settings.local.json
+.env.local
+.env
+HANDOFF.md
+indexnow.json
+.chan/
+
+# PortWatch Lab: webhook addresses and ids written by fluxer/setup-server.ps1 (webhook addresses are passwords)
+fluxer/*.local.json
+fluxer/*.local.txt
+HANDOFF-LAB.md
+# The Lab's full guide and its simulator explain how cheating is caught. The repo is public, so they stay on
+# the owner's PC (owner's call, 2026-11-29: nothing that explains the scoring for trolls to point at).
+LAB.md
+lab/sim.html
+assets/js/lab-sim.js
+# Launch promo video and its renderer (owner's PC only)
+promo/
+# Scoring run hand-off between its two jobs (scripts/lab-aggregate.mjs --publish / --levels)
+lab-users.json
+.lab-levels-hour
