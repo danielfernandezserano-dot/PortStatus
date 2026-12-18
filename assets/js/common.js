@@ -189,10 +189,32 @@ export function tierClass(reached) {
 export function gpuTags(gpu = []) {
   return (gpu || []).map((g) => {
     const cls = g === 'NVIDIA' ? 'gpu-nvidia' : g === 'AMD' ? 'gpu-amd' : g === 'Intel' ? 'gpu-intel' : '';
-    const icon = g === 'NVIDIA' ? '🟩' : g === 'AMD' ? '🟥' : g === 'Intel' ? '🟦' : '⬜';
-    return `<span class="tag ${cls}">${icon} ${esc(g)}</span>`;
+    return `<span class="tag ${cls}"><i class="gdot"></i>${esc(g)}</span>`;
   }).join('');
 }
+
+/* Avatar de iniciales con gradiente (las builds no traen foto) */
+const AV_GRADS = [
+  'linear-gradient(135deg,#ff2e93,#ff8a3d)',
+  'linear-gradient(135deg,#19e3c9,#3b82f6)',
+  'linear-gradient(135deg,#8b5cf6,#ff2e93)',
+  'linear-gradient(135deg,#ffb347,#ff5e3a)',
+  'linear-gradient(135deg,#3d8bff,#19e3c9)',
+  'linear-gradient(135deg,#ff4fa3,#8b5cf6)',
+];
+export function avatarHtml(name, size = 'md') {
+  const s = String(name || '?');
+  const code = [...s].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const words = s.trim().split(/[\s._-]+/).filter(Boolean);
+  const ini = (words.length > 1 ? words.slice(0, 2).map((w) => w[0]).join('') : (words[0] || '?').slice(0, 1)).toUpperCase();
+  return `<span class="avatar avatar-${size}" style="background:${AV_GRADS[code % AV_GRADS.length]}">${esc(ini)}</span>`;
+}
+
+export const OS_ICONS = {
+  Windows: '<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.6 6.7 1.8v5.9H1zM7.6 1.7 15 1v6.6H7.6zM1 8.7h5.7v5.9L1 13.9zM7.6 8.7H15V15l-7.4-.7z"/></svg>',
+  Linux: '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4 6.5 8l-4 4M8.5 12H14"/></svg>',
+  macOS: '<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.3 8.4c0-1.8 1.5-2.7 1.6-2.7-.9-1.3-2.2-1.5-2.7-1.5-1.1-.1-2.2.7-2.8.7-.6 0-1.5-.7-2.4-.6-1.2 0-2.4.7-3 1.8-1.3 2.2-.3 5.5.9 7.3.6.9 1.3 1.9 2.3 1.8.9 0 1.3-.6 2.4-.6s1.4.6 2.4.6c1 0 1.6-.9 2.2-1.8.7-1 1-2 1-2.1 0 0-1.9-.7-1.9-2.9zM9.4 3.2c.5-.6.8-1.5.7-2.3-.7 0-1.6.5-2.1 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.6-.4 2.2-1z"/></svg>',
+};
 
 export function osTags(effort) {
   // El tracker no guarda SO por build; se deduce de los repos o se deja fuera.

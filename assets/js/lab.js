@@ -22,6 +22,8 @@ $('#lab-testers').textContent = fmtNum(mods.testers);
 const buildSel = $('#rf-build');
 buildSel.innerHTML = '<option value="">Elige una build…</option>' +
   scored.map((s) => `<option value="${esc(s.effort.id)}">${esc(s.effort.name)} (${s.score.toFixed(1).replace('.0', '')}%)</option>`).join('');
+const preBuild = new URLSearchParams(location.search).get('build');
+if (preBuild && [...buildSel.options].some((o) => o.value === preBuild)) buildSel.value = preBuild;
 
 const gpuSel = $('#rf-gpu');
 const vendors = [...new Set(GPUS.map((g) => g.vendor))];

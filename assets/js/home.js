@@ -5,7 +5,7 @@ import {
 } from './scoring.js';
 import {
   $, $$, esc, fmtNum, timeAgo, fmtDate, loadJSON, openModal,
-  renderChrome, initReveal, tierClass, gpuTags, repoUrl,
+  renderChrome, initReveal, tierClass, gpuTags, repoUrl, avatarHtml, OS_ICONS,
   STAGE_ES, STAGE_DESC_ES, TRACK_LABEL_ES, TRACK_DESC_ES,
 } from './common.js';
 
@@ -17,6 +17,33 @@ const PAGE = 12;
 
 const [tracker, mods] = await Promise.all([loadJSON('data/tracker.json'), loadJSON('data/mods.json')]);
 state.tracker = tracker; state.mods = mods;
+
+/* memoria (VRAM / RAM) sacada del texto de la build, si aparece */
+function memInfo(e) {
+  const txt = [e.summary || '', ...(e.highlights || []), ...(e.blockers || [])].join(' ');
+  const vm = txt.match(/(\d+(?:[.,]\d+)?)\s*GB\s+(?:of\s+|de\s+)?(?:video memory|vídeo|video|VRAM|graphics memory)/i);
+  const rm = txt.match(/(\d+(?:[.,]\d+)?)\s*GB\s+(?:of\s+|de\s+)RAM/i) || txt.match(/(\d+(?:[.,]\d+)?)\s*GB\s+(?:system\s+)?RAM/i);
+  const vram = vm ? +vm[1].replace(',', '.') : null;
+  const ram = rm ? +rm[1].replace(',', '.') : null;
+  if (vram == null && ram == null) return null;
+  return {
+    vram, ram,
+    label: `${vram != null ? vram + ' GB de vídeo' : '–'} | ${ram != null ? ram + ' GB de RAM' : '–'}`,
+    pct: vram != null ? Math.min(100, (vram / 16) * 100) : Math.min(100, (ram / 32) * 100),
+  };
+}
+
+function featureChips(e, s) {
+  const chips = [];
+  const fps = e.gta?.fps;
+  if (fps != null) chips.push(`⚡ ${(+fps).toFixed(0)} fps de media`);
+  if (e.gta?.render != null) chips.push(`◈ Fidelidad gráfica ${Math.round(e.gta.render * 100)}%`);
+  const mem = memInfo(e);
+  if (mem) chips.push(`▤ ${mem.label}`);
+  if (chips.length < 3 && e.gta?.stability != null) chips.push(`✓ Estabilidad ${Math.round((typeof e.gta.stability === 'number' ? e.gta.stability : 0) * 100)}%`);
+  if (chips.length < 3 && e.gpu?.length) chips.push(`🖥 ${e.gpu.join(' · ')}`);
+  return chips.slice(0, 3);
+}
 
 const updatedEl = $('#updated-ago');
 if (updatedEl) updatedEl.textContent = timeAgo(tracker.updated);
@@ -37,27 +64,60 @@ else if (reached === 'world') { answerWord.textContent = 'A medias.'; answerStat
 else if (reached === 'menu' || reached === 'boots' || reached === 'loads') { answerWord.textContent = 'Todavía no.'; answerState.textContent = STAGE_ES[reached] || 'Arrancando'; answerState.className = 'pill-state mid'; }
 else { answerWord.textContent = 'Todavía no.'; answerState.textContent = 'Cimientos'; answerState.className = 'pill-state low'; }
 
-$('#ov-score').textContent = ovScore.toFixed(1).replace('.0', '');
-$('#ov-furthest').textContent = STAGE_ES[ov.furthest?.key] || ov.furthest?.label || '–';
-$('#ov-top3').textContent = ov.top3.toFixed(1).replace('.0', '') + '%';
+$('#ov-score').textContent = Math.floor(ovScore);
+$('#ov-furthest').textContent = STAGE_ES[ov.furthest?.key] || '–';
 $('#ov-testers').textContent = fmtNum(mods.testers);
 const rankedCount = ov.ranked.filter((r) => r.effort.tier === 'tracked').length;
 $('#ov-builds').textContent = rankedCount;
-requestAnimationFrame(() => { $('#ov-bar').style.width = Math.max(2, ovScore) + '%'; });
+requestAnimationFrame(() => { $('#ov-fill').style.width = Math.max(2, ovScore) + '%'; });
 
-// ticks del progreso
-const TICKS = MILESTONES.map((m) => ({ at: m.at, label: m.key === 'groundwork' ? 'Cimientos' : m.key === 'loads' ? 'Exe corre' : m.key === 'boots' ? 'Primer frame' : m.key === 'menu' ? 'Menú' : m.key === 'world' ? 'En el mundo' : m.key === 'playable' ? 'Jugable' : '100%' }));
-$('#ov-ticks').innerHTML = TICKS.map((t) => `<span class="tick" style="left:${t.at}%">${t.label} · ${t.at}%</span>`).join('');
+// líder
+if (ov.leader) {
+  const le = ov.leader.effort;
+  $('#ov-leader').innerHTML = `
+    <span class="ov-crown">♛ Líder</span>
+    ${avatarHtml(le.name, 'sm')}
+    <b>${esc(le.name)}</b>
+    <span class="tag ${tierClass(ov.leader.reached)}">✓ ${esc(STAGE_ES[ov.leader.reached] || ov.leader.reachedLabel)}</span>`;
+}
 
-// pins: top 6
-$('#ov-pins').innerHTML = ov.ranked.slice(0, 6).map((s) => {
+// separadores de la barra
+$('#ov-segs').innerHTML = MILESTONES.filter((m) => m.at > 0 && m.at < 100)
+  .map((m) => `<i class="${m.at <= ovScore ? 'on' : ''}" style="left:${m.at}%"></i>`).join('');
+
+// pins: hasta 6 builds repartidas por la barra (separadas para que no se solapen)
+const pins = [];
+for (const s of ov.ranked) {
+  if (pins.length >= 6) break;
+  if (!pins.length || pins[pins.length - 1].score - s.score >= 3) pins.push(s);
+}
+$('#ov-pins').innerHTML = pins.map((s, i) => {
   const e = s.effort;
-  return `<button class="pin" type="button" data-id="${esc(e.id)}">${esc(e.name)} · <b>${s.score.toFixed(1).replace('.0', '')}%</b></button>`;
+  const left = Math.max(2, Math.min(98.5, s.score));
+  return `<button class="ov-pin ${i === 0 ? 'lead' : ''} ${left > 80 ? 'edge' : ''}" type="button" data-id="${esc(e.id)}" style="left:${left}%" aria-label="${esc(e.name)}: ${s.score.toFixed(1).replace('.0', '')}%">
+    <span class="tagl">${esc(e.name)} | ${s.score.toFixed(1).replace('.0', '')}%</span>
+    ${avatarHtml(e.name, 'xs')}
+  </button>`;
 }).join('');
-$$('#ov-pins .pin').forEach((b) => b.addEventListener('click', () => {
+$$('#ov-pins .ov-pin').forEach((b) => b.addEventListener('click', () => {
   const e = tracker.efforts.find((x) => x.id === b.dataset.id);
   if (e) openBuildModal(e);
 }));
+
+// hitos bajo la barra, en dos filas escalonadas
+const MS_ES = { loads: 'Exe en marcha', boots: 'Primer frame', menu: 'Menú principal', world: 'En el mundo', playable: 'Jugable', complete: 'Completo' };
+$('#ov-ms').innerHTML = ['loads', 'boots', 'menu', 'world', 'playable', 'complete'].map((key) => {
+  const m = MILESTONES.find((x) => x.key === key);
+  if (!m) return '';
+  const row = ['loads', 'menu', 'playable'].includes(key) ? 'r1' : 'r2';
+  if (key === 'complete') return `<div class="ov-ms-item last ${row}"><b>100%</b><span><i></i>${MS_ES[key]}</span></div>`;
+  return `<div class="ov-ms-item ${row}" style="left:${m.at}%"><b>${m.at}%</b><span><i></i>${MS_ES[key]}</span></div>`;
+}).join('');
+
+// chips del líder
+$('#ov-chips').innerHTML = ov.leader
+  ? featureChips(ov.leader.effort, ov.leader).map((c) => `<span class="ov-chip">${esc(c)}</span>`).join('')
+  : '';
 
 /* countdown */
 const exe = tracker.exe || {};
@@ -95,38 +155,72 @@ function buildLadderSegments(reachedKey) {
   return order.map((_, i) => `<i class="${reachedKey === 'complete' || i <= idx ? 'on' : ''}"></i>`).join('');
 }
 
+function osPills(e) {
+  const text = JSON.stringify(e).toLowerCase();
+  const list = ['Windows'];
+  if (text.includes('linux')) list.push('Linux');
+  if (text.includes('macos') || text.includes('mac os')) list.push('macOS');
+  return list.map((o) => `<span class="os-pill">${OS_ICONS[o] || ''}${o}</span>`).join('');
+}
+
 function cardHtml(s, rank) {
   const e = s.effort;
   const repo = repoUrl(e.repo);
-  const rankCls = e.nuked ? '' : rank === 1 ? 'r1' : rank === 2 ? 'r2' : rank === 3 ? 'r3' : '';
-  const rankTxt = e.nuked ? '✕' : rank;
+  const fps = s.playable && e.gta?.fps != null ? +e.gta.fps : null;
+  const render = s.playable && e.gta?.render != null ? Math.round(e.gta.render * 100) : null;
+  const mem = memInfo(e);
+  const stage = STAGE_ES[s.reached] || s.reachedLabel;
   return `
     <article class="card hoverable build-card" data-id="${esc(e.id)}" tabindex="0" role="button" aria-label="Ver detalle de ${esc(e.name)}">
-      <div class="bc-top">
-        <div class="rank ${rankCls}">${rankTxt}</div>
-        <div class="bc-title">
+      <div class="bc-head">
+        <div class="rank">${e.nuked ? '✕' : rank}</div>
+        ${avatarHtml(e.name, 'md')}
+        <div class="bc-id">
           <h3>${esc(e.name)} ${e.nuked ? '<span class="tag danger">Retirado</span>' : ''}</h3>
-          <div class="sub">
-            ${repo ? `<a href="${esc(repo)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(e.repo)}</a>` : '<span>Build privada</span>'}
-          </div>
+          <div class="sub">${repo ? `<a href="${esc(repo)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(e.repo)}</a>` : 'Build privada'}</div>
         </div>
-        <div class="bc-score">${s.score.toFixed(1).replace('.0', '')}%</div>
-      </div>
-      <div class="bc-tags" style="display:flex;gap:6px;flex-wrap:wrap">
-        <span class="tag ${tierClass(s.reached)}">${esc(STAGE_ES[s.reached] || s.reachedLabel)}</span>
-        ${gpuTags(e.gpu)}
-        ${e.approach ? `<span class="tag">${esc(e.approach)}</span>` : ''}
-        ${e.claim ? '<span class="tag danger">Claim sin verificar</span>' : ''}
-      </div>
-      <p class="bc-summary">${esc(e.summary || 'Sin resumen disponible.')}</p>
-      <div class="bc-bar-row"><div class="bc-ladder">${buildLadderSegments(s.reached)}</div></div>
-      <div class="bc-foot">
-        <div class="stats">
-          <span>★ <b>${fmtNum(e.stats?.stars || 0)}</b></span>
-          <span>⑂ <b>${fmtNum(e.stats?.forks || 0)}</b></span>
-          <span>commits 7d <b>${fmtNum(e.stats?.commits7d || 0)}</b></span>
+        <div class="bc-score-box">
+          <div class="bc-score">${s.score.toFixed(1).replace('.0', '')}<small>%</small></div>
+          <div class="bc-state">${esc(stage)}</div>
         </div>
-        <span>${e.stats?.pushedAt ? 'push ' + timeAgo(e.stats.pushedAt) : 'sin actividad'}</span>
+      </div>
+
+      <div class="bc-meta">
+        <div class="bc-tags">${osPills(e)}${gpuTags(e.gpu)}</div>
+        <div class="bc-stats">
+          <span>★ ${fmtNum(e.stats?.stars || 0)}</span>
+          ${e.stats?.forks ? `<span>⑂ ${fmtNum(e.stats.forks)}</span>` : ''}
+        </div>
+      </div>
+
+      <div class="bc-steps">
+        <div class="bc-steps-bar">${buildLadderSegments(s.reached)}</div>
+        <div class="bc-steps-labels"><span>Exe en marcha</span><span>Primer frame</span><span>Menú principal</span><span>En el mundo</span><span>Jugable</span></div>
+      </div>
+
+      <div class="bc-metrics">
+        <div class="bm">
+          <div class="bm-top"><span>⚡ Tasa de fotogramas</span><b>${fps != null ? fps.toFixed(1) + ' fps' : '–'}</b></div>
+          <div class="bm-bar"><i style="width:${fps != null ? Math.min(100, (fps / 30) * 100) : 0}%"></i></div>
+        </div>
+        <div class="bm">
+          <div class="bm-top"><span>◈ Fidelidad gráfica</span><b>${render != null ? render + '%' : '–'}</b></div>
+          <div class="bm-bar"><i style="width:${render != null ? render : 0}%"></i></div>
+        </div>
+        <div class="bm">
+          <div class="bm-top"><span>▤ Uso de memoria</span><b>${mem ? mem.label : '–'}</b></div>
+          <div class="bm-bar"><i style="width:${mem ? mem.pct : 0}%"></i></div>
+        </div>
+      </div>
+
+      <div class="bc-actions">
+        <a class="btn btn-primary btn-sm" href="lab.html?build=${encodeURIComponent(e.id)}#report" onclick="event.stopPropagation()">Informar de una prueba</a>
+        <button class="btn btn-sm bc-outline-blue" type="button" data-stats>▤ Estadísticas ▾</button>
+        <a class="btn btn-sm bc-outline-teal" href="fps.html?build=${encodeURIComponent(e.id)}" onclick="event.stopPropagation()">⚡ Calcular mis FPS</a>
+        <span class="bc-actions-right">
+          <a class="bc-claim" href="lab.html#nominate" onclick="event.stopPropagation()">↻ Reclamar</a>
+          ${repo ? `<a class="btn btn-sm bc-gh" href="${esc(repo)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub ↗</a>` : ''}
+        </span>
       </div>
     </article>`;
 }
