@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T17:21:47.131Z",
+  "updated": "2026-12-20T21:36:06.072Z",
   "site": {
     "title": "PortStatus",
     "heroImage": "assets/img/hero-miami.jpg"
@@ -2046,7 +2046,7 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 271,
+        "stars": 272,
         "forks": 22,
         "openIssues": 24,
         "createdAt": "2026-11-20T06:54:47Z",
@@ -2599,7 +2599,7 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 253,
+        "stars": 254,
         "forks": 17,
         "openIssues": 15,
         "createdAt": "2026-11-20T00:25:27Z",
@@ -2708,8 +2708,8 @@
         "forks": 3,
         "openIssues": 1,
         "createdAt": "2026-11-20T22:59:15Z",
-        "pushedAt": "2026-12-20T12:49:53Z",
-        "commits7d": 17,
+        "pushedAt": "2026-12-20T19:34:12Z",
+        "commits7d": 18,
         "archived": false,
         "missing": false,
         "missingStatus": 404
@@ -3026,7 +3026,7 @@
       },
       "verification": "self-reported",
       "stats": {
-        "stars": 16,
+        "stars": 15,
         "forks": 1,
         "openIssues": 6,
         "createdAt": "2026-11-22T07:31:37Z",
@@ -3641,7 +3641,7 @@
       "kind": "Archive explorer",
       "desc": "Fast Rust RPF9 explorer with a Bink2 player and ADAT Opus audio decoder.",
       "stats": {
-        "stars": 135,
+        "stars": 134,
         "pushedAt": "2026-12-07T09:12:52Z"
       }
     },
@@ -3703,7 +3703,7 @@
       "kind": "Curated list",
       "desc": "Running list of open-source GTA VI reverse-engineering tools and layers.",
       "stats": {
-        "stars": 1277,
+        "stars": 1278,
         "pushedAt": "2026-12-19T17:47:39Z"
       }
     },
@@ -4737,7 +4737,7 @@
       "id": "copies",
       "pattern": "Re-uploads of tracked projects under other accounts",
       "label": "",
-      "count": 142,
+      "count": 144,
       "reason": "Copies can be quietly modified to bundle malware. Only use the original repositories linked in the race above.",
       "members": [
         "FaelSemW/RafaVI",
@@ -4881,7 +4881,9 @@
         "Coolaid003/xvalkyrie",
         "Mrsalai/kalinka",
         "TenZIsTaken/Puffin",
-        "j1m1l0k0/v0"
+        "j1m1l0k0/v0",
+        "KoJoVe/vodka-k",
+        "skuza-oss/vodka"
       ]
     },
     {
@@ -13013,6 +13015,58 @@
       "seenAt": "2026-12-20"
     },
     {
+      "repo": "TeYroXOfficial/Fortuna",
+      "reason": "thin (substance 14)",
+      "auto": true,
+      "seenAt": "2026-12-20",
+      "pushedAt": "2026-12-20T19:51:28Z"
+    },
+    {
+      "repo": "KoJoVe/vodka-k",
+      "reason": "copy of JamesCicada/Cal (98% same README)",
+      "seenAt": "2026-12-20"
+    },
+    {
+      "repo": "noburuboer/gta6-relationship-editor",
+      "reason": "thin (substance 21)",
+      "auto": true,
+      "seenAt": "2026-12-20",
+      "pushedAt": "2026-12-20T20:21:58Z"
+    },
+    {
+      "repo": "noburuboer/gta6-no-relationship",
+      "reason": "thin (substance 21)",
+      "auto": true,
+      "seenAt": "2026-12-20",
+      "pushedAt": "2026-12-20T20:18:47Z"
+    },
+    {
+      "repo": "dcaldas01/Caldas",
+      "reason": "thin (substance 11)",
+      "auto": true,
+      "seenAt": "2026-12-20",
+      "pushedAt": "2026-12-15T19:39:20Z"
+    },
+    {
+      "repo": "Buzzacar0/vicerpf-buzzacaro",
+      "reason": "thin (substance 34)",
+      "auto": true,
+      "seenAt": "2026-12-20",
+      "pushedAt": "2026-12-18T17:31:48Z"
+    },
+    {
+      "repo": "DKSus17/Suspect",
+      "reason": "off-topic (not about GTA VI or Xbox Series)",
+      "auto": true,
+      "seenAt": "2026-12-20",
+      "pushedAt": "2026-12-20T19:38:47Z"
+    },
+    {
+      "repo": "skuza-oss/vodka",
+      "reason": "copy of JamesCicada/Cal (98% same README)",
+      "seenAt": "2026-12-20"
+    },
+    {
       "repo": "DinosaurPlanetRecomp/dino-recomp",
       "reason": "off-topic (not about GTA VI or Xbox Series)",
       "auto": true,
@@ -13044,7 +13098,7 @@
     {
       "date": "2026-12-20",
       "kind": "new",
-      "text": "Scout spotted lukinhasnojento/gta6-port-knowledge (possible effort, substance 54)."
+      "text": "Scout spotted lukinhasnojento/gta6-port-knowledge (possible effort, substance 49)."
     },
     {
       "date": "2026-12-20",
@@ -13139,7 +13193,7 @@
     {
       "date": "2026-12-20",
       "kind": "new",
-      "text": "Scout spotted oliedevofc/WelcomeToVice (possible effort, substance 63)."
+      "text": "Scout spotted oliedevofc/WelcomeToVice (possible effort, substance 62)."
     },
     {
       "date": "2026-12-20",
@@ -13149,7 +13203,7 @@
     {
       "date": "2026-12-20",
       "kind": "new",
-      "text": "Scout spotted ivnls/IntegratedArc (possible effort, substance 91)."
+      "text": "Scout spotted ivnls/IntegratedArc (possible effort, substance 89)."
     },
     {
       "date": "2026-12-20",
@@ -13175,6 +13229,11 @@
       "date": "2026-12-20",
       "kind": "new",
       "text": "Scout spotted kronoshz/KOWALSKI (possible effort, substance 90)."
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "new",
+      "text": "Scout spotted Aditay7/xbox-metal-layer (possible effort, substance 56)."
     },
     {
       "date": "2026-12-20",
@@ -13239,11 +13298,6 @@
     {
       "date": "2026-12-20",
       "kind": "new",
-      "text": "Scout spotted elgatosr330/gta6-scarlett-research (possible effort, substance 76)."
-    },
-    {
-      "date": "2026-12-20",
-      "kind": "new",
       "text": "Scout spotted spacexjr/Netherite (possible effort, substance 83)."
     },
     {
@@ -13279,12 +13333,17 @@
     {
       "date": "2026-12-20",
       "kind": "new",
-      "text": "Scout spotted amr0th/ferestre (possible effort, substance 61)."
+      "text": "Scout spotted amr0th/ferestre (possible effort, substance 50)."
     },
     {
       "date": "2026-12-20",
       "kind": "new",
       "text": "Scout spotted atrawgn/FEFP (possible effort, substance 76)."
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "new",
+      "text": "Scout spotted MahanYTT/VIctory-MA (possible effort, substance 90)."
     },
     {
       "date": "2026-12-20",
@@ -13299,12 +13358,7 @@
     {
       "date": "2026-12-20",
       "kind": "new",
-      "text": "Scout spotted DANOdre/OmniLocalizer (possible effort, substance 40)."
-    },
-    {
-      "date": "2026-12-20",
-      "kind": "new",
-      "text": "Scout spotted Buzzacar0/vicerpf-buzzacaro (tool, substance 36)."
+      "text": "Scout spotted DANOdre/OmniLocalizer (possible effort, substance 41)."
     },
     {
       "date": "2026-12-20",
@@ -13374,7 +13428,7 @@
     {
       "date": "2026-12-20",
       "kind": "new",
-      "text": "Scout spotted crazyriddler/xbased (possible effort, substance 59)."
+      "text": "Scout spotted crazyriddler/xbased (possible effort, substance 61)."
     },
     {
       "date": "2026-12-20",
@@ -13647,12 +13701,33 @@
       "xbox series emulator"
     ],
     "x": "(\"gta 6\" OR \"gta vi\" OR gta6) (recomp OR emulator OR \"pc port\" OR scarlett) github.com -is:retweet",
-    "lastRun": "2026-12-20T17:21:47.131Z",
-    "lastSummary": "17 refreshed, 1 READMEs changed, 187 new candidates, 4 flagged.",
-    "lastDmcaCheck": "2026-12-20T17:21:47.131Z",
+    "lastRun": "2026-12-20T21:36:06.072Z",
+    "lastSummary": "17 refreshed, 0 READMEs changed, 187 new candidates, 2 flagged.",
+    "lastDmcaCheck": "2026-12-20T21:36:06.072Z",
     "lastEditorRun": "2026-11-26T09:13:40.493Z"
   },
   "headlines": [
+    {
+      "title": "An enthusiast compared the graphics in the PengVIn version of Grand Theft Auto VI on PC with the Xbox Series X in 4K.",
+      "outlet": "GameGPU",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRkl1b3MtT3RoT0tYY0NPdlVVWFBiWnY3LXhLaUt2VE55V3JOZmo1clJHdFVvQXluRHVsTm9ER2U5dUdraXF6cUpQRXNGVkF2elR0MWpVaEFkWGt4NzZhWVhjVGFUSnVMdXpJTmtCZXE4czFPTEJXUjlxWlh3TzJQc3M4MERNUjFTRllmWjBjT1Nsd0NvLV9JU0pEV3VEUXNDQTREeVZFYU5XSUpybExWU2NRSy1tOTgwU0lvODk5WQ?oc=5",
+      "date": "2026-12-20T20:56:24.000Z",
+      "via": "Google News"
+    },
+    {
+      "title": "GTA 6 Latest Online Leak Reveals Crossplay, Co-Op Missions and More",
+      "outlet": "TalkEsport",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZV8yLWxhTk5KeXZ6MjFaN2ZxSnFfWjQxNTg4R0RtWFU1QUoyVkU0bWEwUU5MMmJfNzFtSHhPSTItM0Y5YTF4NDhGT04yd09rVnNDdFBocTlMdzZ4Y2ZqTW9QQnBZcFh0bldnRDl6SmRFSnk0Q2x4NXcxZWVvQndOWl9R?oc=5",
+      "date": "2026-12-20T20:53:00.000Z",
+      "via": "Google News"
+    },
+    {
+      "title": "GTA 6 Online leak suggests Rockstar has big plans for multiplayer and monetization",
+      "outlet": "Digital Trends",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcHFERkVWbFM0cGo1SDhya2hfNktkMVRnQ3ZwSzh1eTVQMzQ2OHdSNmhyR25uRmEtQmxzQTIyV2FyeUdycVBoamFrSWxISW5BX01CdmFTMEVJV2FaUU1xay1Ma2xKblQwUkNtN2FRZTI5d2l4WDhIeDVMdnVIOUZtazU0Y2t3Z09pbS1XRWJwZHE?oc=5",
+      "date": "2026-12-20T20:16:45.000Z",
+      "via": "Google News"
+    },
     {
       "title": "GTA 6 Online leak includes PS5 Xbox crossplay, gambling, and subscription on release date",
       "outlet": "Notebookcheck",
@@ -13672,6 +13747,13 @@
       "outlet": "OpenCritic",
       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE10cHV4a2Q2UmZlNnl2SzJwX3E4aE9mOGRvX3NXS2p2eUZxWUdCNVdXS291dEhvMXlzOTdwUTZIM2J5ck4tcEVLVnJ6eUJGbVVwYXJQamV6VTBSNkZIRHlQQ2xFRnRaQVZtWEszSmppendoamc?oc=5",
       "date": "2026-12-20T15:39:24.000Z",
+      "via": "Google News"
+    },
+    {
+      "title": "GTA 6 Online: Neuer Leak enthüllt angeblich Crossplay, Goldbarren und 12 Koop-Missionen",
+      "outlet": "DailyGame.at",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBfNktOSEY5c0NGbnB5T29raU9kY2QyXzlhZWMxanc2RUhVSGZydlZxQ0ZfdXhzOFR4VFE3Z3Nrekx4VUo5TjBTcmpxNmZ2aDhGV0oxVkFWMDdRbnVHVTgzYmQ1MXJUZjAySFlqdmNwLU51aDg?oc=5",
+      "date": "2026-12-20T14:59:44.000Z",
       "via": "Google News"
     },
     {
@@ -13829,38 +13911,10 @@
       "via": "Google News"
     },
     {
-      "title": "Cyberleek Leaks Lucia Customization & GTA 6 NPC Density",
+      "title": "GTA 6 Price Leak Eases Fan Concerns",
       "outlet": "TechJuice",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPYU91VnJldnVFcV9OZ1p6NHNoM3FJZFFJbGpWWnVoUmEtM3h3ellYa0xnZ2Y0UDA2R2JkU0N6YW9LVXpiNGxRMWNrMFNUUGcyaDFyWWo0MkdxTEtaOTc3bTBUWUNOTjVILUxZSmZIdEd0eVZ3cWJXVnlHYTA5aTRicDNkNmVlUQ?oc=5",
-      "date": "2026-12-19T12:13:47.000Z",
-      "via": "Google News"
-    },
-    {
-      "title": "GTA 6 New Leak Reveals Trailer 2 Strip Club! What’s Cyberleek’s Next Move?",
-      "outlet": "TechJuice",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQRF9EQ3lLbGpfWTRiSGQ0WFhZYlRIWm5BSDlmbFAwMzI2VGx1cWFnSVZjWDR2TGg0aXRTc05paXNhZURvcXRFcExzbUt3OXFCSlR1UGUxV3luOU1FVlBSX2ZzSUUzVUFFNWd5LVBYemMtR2FQMXZ2Uko3VlVteER0djVtV3NFcGRJN1J0V2tNMmFXSl9nZjF0eGRzcEs?oc=5",
-      "date": "2026-12-19T12:12:39.000Z",
-      "via": "Google News"
-    },
-    {
-      "title": "GTA 6 Gameplay Leaks: Cyberleek Steals Hypercar & Taunts Critics",
-      "outlet": "TechJuice",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMUt2UndUQkdKc29hd0h3dWg5U2lXZ1dyaGNpd2ZYQWQwUHo0akRic0tpaGtOWVF6Y2tGUEtYVzNwNVV5bjQwWDhORlhaLXZnWW1UTjdFLTNEU3YwN2lreFlOdEwtTGRGc0VUTTlKdkV5UVpORGxmQzRIQ3B2SzVsOFQ3R2JXcVpiT2U5RF9ZbWk?oc=5",
-      "date": "2026-12-19T11:43:12.000Z",
-      "via": "Google News"
-    },
-    {
-      "title": "Fans used AI coding tools to get a leaked GTA VI build running on PC",
-      "outlet": "MLQ.ai",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQOVVGakxuUDdtUFpPcjdHMUVzWEE1WnhQcElleU9LU0lPQWN6MWYtTzdnVGNHd0RCQ3FxU3RBdUZUN1ktbVNsS09vckFYaUxoVUluaEZPNkU3Q0RLOUFHRUJKQnJfZWprakhudlpVMWZiQ3J0X1I0dk9oYUhQZVQ3YjEtUnplUnptc3VFSjhIbFlSMnc?oc=5",
-      "date": "2026-12-19T11:11:16.000Z",
-      "via": "Google News"
-    },
-    {
-      "title": "A test of the unofficial GTA VI VODKA port v0.8.0 showed 89 FPS with DLSS 3x in 1440p.",
-      "outlet": "GameGPU",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUHpBVGpRUzEyT3RVSlRMbHRJZUszdkRIV0JybjN4alRFQWRQMTBNN1htbmRzWVhpR2hhS2RoWXUtY0dCTjZGT3I3S1FPNHJNTjdJRlVDVGV4WUNNNm5zVVBPdGpaQlE1eHFnaE1TWEx4N1NfMGxyZGZHQ2hrRVZDcWcxdnBqUkVjNGY4ak95aUZYMVFQaGx4TG11aWVxOTFuRGw4MzlZZUd6RHIzOVQ4Zw?oc=5",
-      "date": "2026-12-19T09:31:18.000Z",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBsVTZWQzVnRk5lSG1ZUEY3ZlhTaGJOdW1keDk1NXQxQ2lRMlMxM1J5bVNDRWZiTno1OFJzdEV0RGpSSEpjNFU3YzY5SGFmWl9sWlc5UlBWRldvUkFoZGJZN000VWEtWFRoVkdoYlA4dklyWnpsR1p3MVBFNzlHV1U?oc=5",
+      "date": "2026-12-19T12:14:18.000Z",
       "via": "Google News"
     }
   ],
